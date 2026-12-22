@@ -72,6 +72,11 @@
   --shadow-book: 3px 3px 8px rgb(41 41 41 / 0.2);
 }
 
+/* Keeps right edges in place between pages with and without a scrollbar. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   @apply bg-ivory font-sans text-body text-charcoal antialiased;
 }
