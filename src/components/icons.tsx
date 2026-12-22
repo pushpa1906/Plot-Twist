@@ -161,3 +161,28 @@ export const InfoIcon = (props: IconProps) => (
     <path d="M12 11v5M12 7.800h.01" />
   </Icon>
 )
+
+export const TrendingUpIcon = (props: IconProps) => (
+  <Icon strokeWidth="2.25" {...props}>
+    <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+  </Icon>
+)
+
+export const BulbIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M9 16.5c0-2-3-3.500-3-7a6 6 0 0112 0c0 3.500-3 5-3 7zM9.500 19.500h5M10.500 22h3" />
+  </Icon>
+)
+
+export const TargetIcon = (props: IconProps) => (
+  <Icon strokeWidth="2.25" {...props}>
+    <circle cx="12" cy="12" r="9.5" />
+    <circle cx="12" cy="12" r="3.5" />
+  </Icon>
+)
+
+export const SignalIcon = (props: IconProps) => (
+  <Icon fill="currentColor" stroke="none" {...props}>
+    <path d="M3 9h3v12H3zM8 3h3v18H8zM13 7h3v14h-3zM18 14h3v7h-3z" />
+  </Icon>
+)

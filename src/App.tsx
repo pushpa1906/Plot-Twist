@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router'
 import AppLayout from './components/AppLayout.tsx'
 import CreatePage from './pages/CreatePage.tsx'
 import ExplorePage from './pages/ExplorePage.tsx'
-import PlaceholderPage from './pages/PlaceholderPage.tsx'
+import InsightsPage from './pages/InsightsPage.tsx'
 import PreviewPage from './pages/PreviewPage.tsx'
 import StyleGuidePage from './pages/StyleGuidePage.tsx'
 
@@ -14,8 +14,8 @@ export default function App() {
         <Route path="/create" element={<CreatePage />} />
         <Route path="/preview" element={<PreviewPage />} />
         <Route path="/preview/:id" element={<PreviewPage />} />
-        <Route path="/insights" element={<PlaceholderPage title="Experiment Insights" subtitle="Explore how your landing page variations perform." />} />
-        <Route path="/insights/:id" element={<PlaceholderPage title="Experiment Insights" subtitle="Explore how your landing page variations perform." />} />
+        <Route path="/insights" element={<InsightsPage />} />
+        <Route path="/insights/:id" element={<InsightsPage />} />
         <Route path="/styleguide" element={<StyleGuidePage />} />
       </Route>
     </Routes>

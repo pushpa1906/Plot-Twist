@@ -55,7 +55,7 @@ How to read this file:
 | Running | `#DDEBDD` | `#365D3B` | play-circle |
 | Completed | `#DFE9FF` | `#3155A4` | check-circle |
 | Paused | `#FFE0DD` | `#8A3040` | pause-circle |
-| Highest CTR tag | `#E5EFE4` | `#426B48` | none |
+| Highest click rate tag | `#E5EFE4` | `#426B48` | none |
 
 ## Bookshelf navigation (sampled)
 

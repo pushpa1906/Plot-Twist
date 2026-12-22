@@ -8,10 +8,17 @@ interface DropdownProps<T extends string> {
   options: readonly { value: T; label: string }[]
   onChange: (value: T) => void
   className?: string
+  /** "heading" is a borderless trigger that reads as a title, with the chevron at the far right. */
+  variant?: 'box' | 'heading'
+}
+
+const TRIGGERS = {
+  box: 'min-h-12 rounded-input border border-input-border bg-white px-3 whitespace-nowrap sm:pr-6 sm:pl-8',
+  heading: 'min-h-11 rounded-input text-xl font-semibold break-words',
 }
 
 /** Select-only combobox (WAI-ARIA). Focus stays on the button while the list is open. */
-export default function Dropdown<T extends string>({ label, value, options, onChange, className = '' }: DropdownProps<T>) {
+export default function Dropdown<T extends string>({ label, value, options, onChange, className = '', variant = 'box' }: DropdownProps<T>) {
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const typed = useRef('')
@@ -106,9 +113,9 @@ export default function Dropdown<T extends string>({ label, value, options, onCh
         onKeyDown={onKeyDown}
         // Clicking or tabbing elsewhere closes the list
         onBlur={() => setOpen(false)}
-        className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-input border border-input-border bg-white px-3 text-left whitespace-nowrap sm:pr-6 sm:pl-8"
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 text-left ${TRIGGERS[variant]}`}
       >
-        {options[selectedIndex]?.label}
+        <span className="min-w-0">{options[selectedIndex]?.label}</span>
         <ChevronDownIcon className="shrink-0" />
       </button>
       <ul
