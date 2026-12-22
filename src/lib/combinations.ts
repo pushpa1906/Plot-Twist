@@ -1,24 +1,18 @@
 import type { ExperimentOptions, Variant } from '../types.ts'
 
-/** 0 -> A, 25 -> Z, 26 -> AA, 27 -> AB ... (like spreadsheet columns) */
-export function indexToLabel(index: number): string {
-  let label = ''
-  let n = index
-  while (n >= 0) {
-    label = String.fromCharCode(65 + (n % 26)) + label
-    n = Math.floor(n / 26) - 1
-  }
-  return label
+/** 1 -> "01". Shown as "Variant 01" in lists and "V01" in charts and tables. */
+export function formatVariantNumber(number: number): string {
+  return String(number).padStart(2, '0')
 }
 
-/** Builds every headline x button x color mix, labeled A, B, C... */
+/** Every headline x CTA x color mix. Color changes fastest, then headline, then CTA. */
 export function generateVariants(experimentId: string, options: ExperimentOptions): Variant[] {
   const variants: Variant[] = []
-  for (const headline of options.headlines) {
-    for (const cta of options.ctas) {
+  for (const cta of options.ctas) {
+    for (const headline of options.headlines) {
       for (const color of options.colors) {
-        const label = indexToLabel(variants.length)
-        variants.push({ id: `${experimentId}-${label}`, experimentId, label, headline, cta, color })
+        const number = variants.length + 1
+        variants.push({ id: `${experimentId}-${number}`, experimentId, number, headline, cta, color })
       }
     }
   }

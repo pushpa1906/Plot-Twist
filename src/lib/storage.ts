@@ -74,6 +74,15 @@ export function removeDemoExperiments(store: KeyValueStore = localStorage): void
   write(loadExperiments(store).filter((e) => !e.isSample), store)
 }
 
-export function seedDemoOnFirstVisit(store: KeyValueStore = localStorage): void {
+/** Brings saved demo copies up to date with the current demo content. */
+function refreshDemoExperiments(store: KeyValueStore): void {
+  const all = loadExperiments(store)
+  const latest = all.map((e) => (e.isSample && DEMO_EXPERIMENTS.find((demo) => demo.id === e.id)) || e)
+  if (latest.some((e, i) => e !== all[i])) write(latest, store)
+}
+
+/** Run once when the app starts. Removed demos stay removed. */
+export function prepareDemoExperiments(store: KeyValueStore = localStorage): void {
   if (store.getItem(SEEDED_KEY) === null) loadDemoExperiments(store)
+  else refreshDemoExperiments(store)
 }

@@ -22,8 +22,8 @@ export interface Experiment {
 export interface Variant {
   id: string
   experimentId: string
-  /** Short label: A, B, C... */
-  label: string
+  /** Position in the list, starting at 1 */
+  number: number
   headline: string
   cta: string
   color: string

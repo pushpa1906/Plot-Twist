@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { prepareDemoExperiments } from './lib/storage.ts'
+
+prepareDemoExperiments()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
