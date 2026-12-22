@@ -36,7 +36,7 @@ export default function ExperimentPicker({ experiments, basePath }: ExperimentPi
   }
 
   return (
-    <Card tone="paper" className="px-4! sm:px-6!">
+    <section aria-labelledby="picker-heading">
       <h2 id="picker-heading" className="text-section font-semibold">
         Choose an experiment
       </h2>
@@ -65,6 +65,6 @@ export default function ExperimentPicker({ experiments, basePath }: ExperimentPi
           </li>
         ))}
       </ul>
-    </Card>
+    </section>
   )
 }
