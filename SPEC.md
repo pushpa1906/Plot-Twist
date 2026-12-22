@@ -194,8 +194,8 @@ switch experiments, status badge, "12 variations generated".
   per variation".
 - **AI Insights Summary** card with a "Demo Analysis" badge: Top Performing Variation,
   Key Observation, Recommended Next Step.
-- **All Variations** table: Variant, Headline / CTA, Color dot, Views, Clicks, rate. The best row has a
-  "Highest CTR" tag. Total row. Footnote: "All results are fictional. V12 has the highest simulated
+- **All Variations** table: Variant, Headline / CTA, Color dot, Views, Clicks, Click rate. The best row has a
+  "Highest click rate" tag. Total row. Footnote: "All results are fictional. V12 has the highest simulated
   click rate, not a statistically verified winning variation."
 
 **Demo data** for the Fall Campaign (100 views each), clicks V01–V12:
