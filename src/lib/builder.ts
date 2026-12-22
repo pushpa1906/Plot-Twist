@@ -1,4 +1,4 @@
-import type { Test, TestOptions } from '../types.ts'
+import type { Experiment, ExperimentOptions } from '../types.ts'
 import { PALETTE } from './palette.ts'
 
 export const MAX_OPTIONS = 4
@@ -32,7 +32,7 @@ function checkTextList(items: string[], noun: string): string | undefined {
 /** Returns an error message per invalid field. An empty object means the form is valid. */
 export function validateBuilder(input: BuilderInput): BuilderErrors {
   const errors: BuilderErrors = {}
-  if (input.name.trim() === '') errors.name = 'Give your test a name.'
+  if (input.name.trim() === '') errors.name = 'Give your experiment a name.'
 
   const headlines = checkTextList(input.headlines, 'headline')
   if (headlines) errors.headlines = headlines
@@ -47,12 +47,12 @@ export function validateBuilder(input: BuilderInput): BuilderErrors {
   return errors
 }
 
-/** Turns a valid form into a new draft test. */
-export function buildTest(input: BuilderInput, id: string, now: Date = new Date()): Test {
-  const options: TestOptions = {
+/** Turns a valid form into a new draft experiment. */
+export function buildExperiment(input: BuilderInput, id: string, now: Date = new Date()): Experiment {
+  const options: ExperimentOptions = {
     headlines: cleanList(input.headlines),
     ctas: cleanList(input.ctas),
     colors: [...input.colors],
   }
-  return { id, name: input.name.trim(), status: 'draft', createdAt: now.toISOString(), options }
+  return { id, name: input.name.trim(), status: 'draft', createdAt: now.toISOString(), isSample: false, options }
 }

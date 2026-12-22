@@ -1,13 +1,6 @@
 import type { ComponentProps } from 'react'
+import { buttonClasses, type VARIANTS } from './buttonClasses.ts'
 import { SparkleIcon } from './icons.tsx'
-
-const VARIANTS = {
-  primary: 'bg-cobalt text-white border-cobalt',
-  outline: 'bg-white text-cobalt border-cobalt',
-  'outline-neutral': 'bg-paper text-charcoal border-border-soft',
-  'soft-ai': 'bg-cobalt-tint text-cobalt border-cobalt-tint',
-  dark: 'bg-charcoal text-white border-charcoal',
-}
 
 interface ButtonProps extends ComponentProps<'button'> {
   variant?: keyof typeof VARIANTS
@@ -26,7 +19,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 border px-6 font-semibold transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50 ${shape === 'pill' ? 'rounded-full' : 'rounded-input'} ${VARIANTS[variant]} ${className}`}
+      className={`${buttonClasses(variant, shape)} ${className}`}
       {...props}
     >
       {variant === 'soft-ai' && <SparkleIcon className="text-gold" />}

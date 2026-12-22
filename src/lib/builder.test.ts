@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildTest, cleanList, validateBuilder, type BuilderInput } from './builder.ts'
+import { buildExperiment, cleanList, validateBuilder, type BuilderInput } from './builder.ts'
 
 const valid: BuilderInput = {
   name: 'Spring test',
@@ -38,9 +38,9 @@ describe('validateBuilder', () => {
   })
 })
 
-describe('buildTest', () => {
+describe('buildExperiment', () => {
   it('makes a trimmed draft test', () => {
-    const test = buildTest({ ...valid, name: ' Spring ', headlines: [' Hi ', ''] }, 't1', new Date(0))
+    const test = buildExperiment({ ...valid, name: ' Spring ', headlines: [' Hi ', ''] }, 't1', new Date(0))
     expect(test).toMatchObject({ id: 't1', name: 'Spring', status: 'draft' })
     expect(test.options.headlines).toEqual(['Hi'])
     expect(test.createdAt).toBe('1970-01-01T00:00:00.000Z')

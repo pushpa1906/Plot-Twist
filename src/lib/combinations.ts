@@ -1,4 +1,4 @@
-import type { TestOptions, Variant } from '../types.ts'
+import type { ExperimentOptions, Variant } from '../types.ts'
 
 /** 0 -> A, 25 -> Z, 26 -> AA, 27 -> AB ... (like spreadsheet columns) */
 export function indexToLabel(index: number): string {
@@ -12,13 +12,13 @@ export function indexToLabel(index: number): string {
 }
 
 /** Builds every headline x button x color mix, labeled A, B, C... */
-export function generateVariants(testId: string, options: TestOptions): Variant[] {
+export function generateVariants(experimentId: string, options: ExperimentOptions): Variant[] {
   const variants: Variant[] = []
   for (const headline of options.headlines) {
     for (const cta of options.ctas) {
       for (const color of options.colors) {
         const label = indexToLabel(variants.length)
-        variants.push({ id: `${testId}-${label}`, testId, label, headline, cta, color })
+        variants.push({ id: `${experimentId}-${label}`, experimentId, label, headline, cta, color })
       }
     }
   }

@@ -39,8 +39,8 @@ export const PlusCircleIcon = (props: IconProps) => (
 
 export const EyeIcon = (props: IconProps) => (
   <Icon {...props}>
-    <path d="M2.500 12C5 7.500 8.500 4.500 12 4.500s7 3 9.500 7.500c-2.500 4.500-6 7.500-9.500 7.500S5 16.500 2.500 12z" />
-    <ellipse cx="12" cy="12" rx="2.75" ry="3.5" />
+    <path d="M10 4.5q2-1.8 4 0l7 6q1.6 1.5 0 3l-7 6q-2 1.8-4 0l-7-6q-1.6-1.5 0-3z" />
+    <ellipse cx="12" cy="12" rx="2.5" ry="3.25" />
   </Icon>
 )
 
@@ -88,5 +88,44 @@ export const CloseIcon = (props: IconProps) => (
 export const SparkleIcon = (props: IconProps) => (
   <Icon fill="currentColor" stroke="none" {...props}>
     <path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18.500 2l.8 2.7 2.700.8-2.700.8-.8 2.700-.8-2.700-2.700-.8 2.700-.8z" />
+  </Icon>
+)
+
+export const SearchIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="11" cy="11" r="7.5" />
+    <path d="M16.5 16.5L21 21" />
+  </Icon>
+)
+
+export const ChevronDownIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M5 9l7 7 7-7" />
+  </Icon>
+)
+
+export const PlusIcon = (props: IconProps) => (
+  <Icon strokeWidth="2.5" {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </Icon>
+)
+
+export const ArrowRightIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M3 12h18M13 4l8 8-8 8" />
+  </Icon>
+)
+
+export const MoreIcon = (props: IconProps) => (
+  <Icon fill="currentColor" stroke="none" {...props}>
+    <circle cx="5" cy="12" r="2.2" />
+    <circle cx="12" cy="12" r="2.2" />
+    <circle cx="19" cy="12" r="2.2" />
+  </Icon>
+)
+
+export const CheckIcon = (props: IconProps) => (
+  <Icon strokeWidth="2.25" {...props}>
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
   </Icon>
 )

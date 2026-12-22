@@ -39,7 +39,7 @@ describe('generateVariants', () => {
     const variants = generateVariants('t1', opts(2, 2, 2))
     expect(variants.map((v) => v.label)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
     expect(new Set(variants.map((v) => v.id)).size).toBe(8)
-    expect(variants.every((v) => v.testId === 't1')).toBe(true)
+    expect(variants.every((v) => v.experimentId === 't1')).toBe(true)
   })
 
   it('covers every unique mix exactly once', () => {
