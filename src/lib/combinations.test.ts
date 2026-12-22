@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generateVariants, indexToLabel } from './combinations.ts'
+import { formatVariantNumber, generateVariants } from './combinations.ts'
 
 const opts = (h: number, c: number, col: number) => ({
   headlines: Array.from({ length: h }, (_, i) => `Headline ${i + 1}`),
@@ -7,14 +7,10 @@ const opts = (h: number, c: number, col: number) => ({
   colors: Array.from({ length: col }, (_, i) => `#00000${i}`),
 })
 
-describe('indexToLabel', () => {
-  it('counts A to Z, then AA, AB', () => {
-    expect(indexToLabel(0)).toBe('A')
-    expect(indexToLabel(25)).toBe('Z')
-    expect(indexToLabel(26)).toBe('AA')
-    expect(indexToLabel(27)).toBe('AB')
-    expect(indexToLabel(51)).toBe('AZ')
-    expect(indexToLabel(52)).toBe('BA')
+describe('formatVariantNumber', () => {
+  it('always has at least two digits', () => {
+    expect(formatVariantNumber(1)).toBe('01')
+    expect(formatVariantNumber(12)).toBe('12')
   })
 })
 
@@ -26,20 +22,33 @@ describe('generateVariants', () => {
   it('makes 1 variant for 1 x 1 x 1', () => {
     const variants = generateVariants('t1', opts(1, 1, 1))
     expect(variants).toHaveLength(1)
-    expect(variants[0]?.label).toBe('A')
+    expect(variants[0]?.number).toBe(1)
   })
 
-  it('makes 64 variants for 4 x 4 x 4 with labels up to BL', () => {
+  it('makes 64 variants for 4 x 4 x 4 with numbers up to 64', () => {
     const variants = generateVariants('t1', opts(4, 4, 4))
     expect(variants).toHaveLength(64)
-    expect(variants[63]?.label).toBe('BL')
+    expect(variants[63]?.number).toBe(64)
   })
 
-  it('labels in order and gives every variant a unique id', () => {
+  it('numbers in order and gives every variant a unique id', () => {
     const variants = generateVariants('t1', opts(2, 2, 2))
-    expect(variants.map((v) => v.label)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'])
+    expect(variants.map((v) => v.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     expect(new Set(variants.map((v) => v.id)).size).toBe(8)
     expect(variants.every((v) => v.experimentId === 't1')).toBe(true)
+  })
+
+  it('changes color fastest, then headline, then CTA', () => {
+    const variants = generateVariants('t1', opts(2, 2, 3))
+    const mix = (n: number) => {
+      const v = variants[n - 1]
+      return [v?.headline, v?.cta, v?.color]
+    }
+    expect(mix(1)).toEqual(['Headline 1', 'Button 1', '#000000'])
+    expect(mix(2)).toEqual(['Headline 1', 'Button 1', '#000001'])
+    expect(mix(4)).toEqual(['Headline 2', 'Button 1', '#000000'])
+    expect(mix(7)).toEqual(['Headline 1', 'Button 2', '#000000'])
+    expect(mix(12)).toEqual(['Headline 2', 'Button 2', '#000002'])
   })
 
   it('covers every unique mix exactly once', () => {

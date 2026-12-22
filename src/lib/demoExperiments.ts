@@ -25,8 +25,8 @@ function demo(
 export const DEMO_EXPERIMENTS: readonly Experiment[] = [
   // 2 x 2 x 3 = 12
   demo('Fall', 'draft', '2026-04-04T00:00:00.000Z', {
-    headlines: ['Discover a story worth staying up for', 'Your next favorite book is waiting'],
-    ctas: ['Start Reading', 'Find My Next Book'],
+    headlines: ['Discover your next favorite read', 'Your next great story starts here'],
+    ctas: ['Explore Books', 'Find My Next Read'],
     colors: [COBALT, TOMATO, SAGE],
   }),
   // 2 x 2 x 2 = 8

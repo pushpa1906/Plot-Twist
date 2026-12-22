@@ -6,7 +6,7 @@ import {
   loadExperiments,
   removeDemoExperiments,
   saveExperiment,
-  seedDemoOnFirstVisit,
+  prepareDemoExperiments,
 } from './storage.ts'
 import type { Experiment } from '../types.ts'
 
@@ -69,10 +69,10 @@ describe('storage', () => {
 
   it('seeds the demos once and remembers that they were removed', () => {
     const store = fakeStore()
-    seedDemoOnFirstVisit(store)
+    prepareDemoExperiments(store)
     expect(loadExperiments(store)).toHaveLength(4)
     removeDemoExperiments(store)
-    seedDemoOnFirstVisit(store)
+    prepareDemoExperiments(store)
     expect(loadExperiments(store)).toEqual([])
   })
 
@@ -84,6 +84,16 @@ describe('storage', () => {
     expect(loadExperiments(store)).toHaveLength(5)
     removeDemoExperiments(store)
     expect(loadExperiments(store).map((e) => e.id)).toEqual(['mine'])
+  })
+
+  it('updates old demo copies but not your own experiments', () => {
+    const old = { ...sample('demo-fall', 'Old name'), isSample: true }
+    const store = fakeStore(JSON.stringify([old, sample('mine')]))
+    store.setItem('plot-twist:demo-seeded', 'true')
+    prepareDemoExperiments(store)
+    expect(getExperiment('demo-fall', store)?.options.ctas[0]).toBe('Explore Books')
+    expect(getExperiment('mine', store)).toEqual(sample('mine'))
+    expect(loadExperiments(store)).toHaveLength(2)
   })
 
   it('deletes one experiment', () => {

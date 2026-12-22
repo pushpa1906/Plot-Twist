@@ -149,6 +149,12 @@ export const PaletteIcon = (props: IconProps) => (
   </Icon>
 )
 
+export const ExpandIcon = (props: IconProps) => (
+  <Icon strokeWidth="2.25" {...props}>
+    <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 4l5 5M20 4l-5 5M20 20l-5-5M4 20l5-5" />
+  </Icon>
+)
+
 export const InfoIcon = (props: IconProps) => (
   <Icon {...props}>
     <circle cx="12" cy="12" r="9.5" />

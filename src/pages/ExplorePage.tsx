@@ -12,15 +12,11 @@ import {
   loadExperiments,
   removeDemoExperiments,
   saveExperiment,
-  seedDemoOnFirstVisit,
 } from '../lib/storage.ts'
 import type { Experiment } from '../types.ts'
 
 export default function ExplorePage() {
-  const [experiments, setExperiments] = useState(() => {
-    seedDemoOnFirstVisit()
-    return loadExperiments()
-  })
+  const [experiments, setExperiments] = useState(() => loadExperiments())
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<StatusFilter>('all')
   const [sort, setSort] = useState<SortOrder>('newest')
