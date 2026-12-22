@@ -1,4 +1,4 @@
-import type { TestStatus } from '../types.ts'
+import type { ExperimentStatus } from '../types.ts'
 import { CheckCircleIcon, PauseCircleIcon, PencilIcon, PlayCircleIcon } from './icons.tsx'
 
 const STATUSES = {
@@ -8,7 +8,7 @@ const STATUSES = {
   paused: { label: 'Paused', Icon: PauseCircleIcon, style: 'bg-paused text-paused-text' },
 }
 
-export default function StatusBadge({ status }: { status: TestStatus }) {
+export default function StatusBadge({ status }: { status: ExperimentStatus }) {
   const { label, Icon, style } = STATUSES[status]
   return (
     <span className={`inline-flex min-h-9 items-center gap-2 rounded-full px-4 font-semibold ${style}`}>

@@ -9,10 +9,13 @@ interface ModalProps {
   title: string
   description?: string
   onClose: () => void
+  /** The sparkle marks AI dialogs */
+  sparkle?: boolean
+  size?: 'large' | 'small'
   children: ReactNode
 }
 
-export default function Modal({ open, title, description, onClose, children }: ModalProps) {
+export default function Modal({ open, title, description, onClose, sparkle = true, size = 'large', children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -57,13 +60,13 @@ export default function Modal({ open, title, description, onClose, children }: M
       onClose={(e) => {
         if (!e.currentTarget.open) onClose()
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-[67rem] rounded-2xl border border-border-soft bg-paper p-5 text-charcoal backdrop:bg-overlay sm:p-11"
+      className={`m-auto w-[calc(100%-2rem)] ${size === 'small' ? 'max-w-md' : 'max-w-[67rem]'} rounded-2xl border border-border-soft bg-paper p-5 text-charcoal backdrop:bg-overlay sm:p-11`}
     >
       {open && (
         <>
           <div className="flex items-start justify-between gap-4">
             <h2 id={titleId} className="flex items-center gap-3 font-serif text-section font-bold">
-              <SparkleIcon width="28" height="28" />
+              {sparkle && <SparkleIcon width="28" height="28" />}
               {title}
             </h2>
             <button
