@@ -32,7 +32,7 @@ interface ExploreToolbarProps {
 
 export default function ExploreToolbar({ search, status, sort, onSearch, onStatus, onSort }: ExploreToolbarProps) {
   return (
-    <div className="flex flex-wrap gap-3 lg:flex-nowrap lg:gap-8">
+    <div className="flex flex-wrap gap-3 lg:flex-nowrap xl:gap-8">
       <TextInput
         label="Search experiments"
         hideLabel
@@ -41,7 +41,7 @@ export default function ExploreToolbar({ search, status, sort, onSearch, onStatu
         icon={<SearchIcon className="text-text-secondary" />}
         value={search}
         onChange={(e) => onSearch(e.target.value)}
-        className="w-full lg:w-auto lg:flex-1"
+        className="w-full lg:w-auto lg:min-w-0 lg:flex-1"
       />
       <Dropdown className={DROPDOWN_SIZE} label="Filter by status" value={status} options={STATUS_OPTIONS} onChange={onStatus} />
       <Dropdown className={DROPDOWN_SIZE} label="Sort experiments" value={sort} options={SORT_OPTIONS} onChange={onSort} />

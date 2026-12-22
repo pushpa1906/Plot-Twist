@@ -6,7 +6,7 @@ export default function AppLayout() {
   return (
     <>
       <Header />
-      <PageContainer>
+      <PageContainer className="py-8">
         <Outlet />
       </PageContainer>
     </>
