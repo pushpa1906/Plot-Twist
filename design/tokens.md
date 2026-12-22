@@ -29,7 +29,7 @@ How to read this file:
 | `text-secondary` | `#716A60` | sampled | Subtitles, metadata, helper text |
 | `border` | `#CCC8C0` | sampled | Card borders |
 | `border-soft` | `#E2D8CA` | sampled | Search box, variant cards, light dividers |
-| `input-border` | `#C9C3B9` | sampled | Input default border |
+| `input-border` | `#8F877B` | darkened for WCAG 1.4.11 | Input default border (Figma shows `#C9C3B9`) |
 | `placeholder` | `#888888` | sampled | Input placeholder (see accessibility note) |
 | `gold` | `#C89F43` | sampled | Book icon on cards, card divider line, empty-state icon |
 | `gold-tint` | `#FFF9E4` | sampled | Empty-state icon circle |
@@ -76,7 +76,7 @@ How to read this file:
 | Style | Font | Size | Weight | Used for |
 |---|---|---|---|---|
 | Display heading | Libre Baskerville | 48px | Bold | Expressive, book-inspired headings |
-| Page heading | Inter | 40px | Bold | Main page titles (see note) |
+| Page heading | Libre Baskerville | 32px | Bold | Main page titles: final screens use 32px; the design system frame says 40px |
 | Section heading | Inter | 24px | Semi Bold | Headings inside forms and cards |
 | Body | Inter | 16px | Regular | Descriptions and instructions |
 | Small | Inter | 14px | Regular | Labels, hints, metadata |
@@ -85,7 +85,7 @@ How to read this file:
 **Note:** On the final screens, page titles ("Your Experiment Library", "Create an Experiment",
 "Preview Variations", "Experiment Insights") and card titles ("Experiment Summary", "AI Suggestions",
 "AI Design Review", "AI Insights Summary") use **Libre Baskerville Bold**, not Inter. The final screens
-win. Decision needed: update the Typography frame, or switch the screens to Inter.
+win.
 
 Logo wordmark "Plot Twist": Libre Baskerville Bold, two lines.
 Demo brand wordmark "Bookish Bunny": Libre Baskerville Regular (est.).
