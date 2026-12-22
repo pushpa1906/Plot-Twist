@@ -20,7 +20,7 @@ export default function InsightsPage() {
   const experiment = experiments.find((e) => e.id === id)
 
   return (
-    <div className="mx-auto max-w-[82rem]">
+    <>
       <PageTitle title="Experiment Insights" subtitle="Explore how your landing page variations perform." />
       {experiment ? (
         <Insights experiment={experiment} experiments={experiments} demo={params.get('demo') === '1'} />
@@ -34,7 +34,7 @@ export default function InsightsPage() {
           <ExperimentPicker basePath="/insights" experiments={experiments} />
         </>
       )}
-    </div>
+    </>
   )
 }
 
