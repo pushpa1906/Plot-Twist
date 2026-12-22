@@ -129,3 +129,29 @@ export const CheckIcon = (props: IconProps) => (
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </Icon>
 )
+
+export const TypeIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6" />
+  </Icon>
+)
+
+export const CursorIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M5 6l14 5-6 2-3 6z" />
+  </Icon>
+)
+
+export const PaletteIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.6-1.400.2-2.800 1.800-2.800H18a3 3 0 003-3c0-5.500-4-10-9-10z" />
+    <path d="M7.500 12h.01M9.500 8h.01M14 7.500h.01M17 11h.01" strokeWidth="2.5" />
+  </Icon>
+)
+
+export const InfoIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="M12 11v5M12 7.800h.01" />
+  </Icon>
+)

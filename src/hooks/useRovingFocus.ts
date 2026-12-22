@@ -6,14 +6,16 @@ interface RovingFocusOptions {
   orientation: Orientation
   /** Called after arrow keys move focus (radio groups use this to also select). */
   onMove?: (index: number) => void
+  /** Which item is the tab stop before any focus moves */
+  initialIndex?: number
 }
 
 /**
  * Roving tabindex (WAI-ARIA Authoring Practices): only one item is a tab stop,
  * and arrow keys move focus between items. Spread getItemProps(i) onto each item.
  */
-export function useRovingFocus<T extends HTMLElement>({ count, orientation, onMove }: RovingFocusOptions) {
-  const [activeIndex, setActiveIndex] = useState(0)
+export function useRovingFocus<T extends HTMLElement>({ count, orientation, onMove, initialIndex = 0 }: RovingFocusOptions) {
+  const [activeIndex, setActiveIndex] = useState(initialIndex)
   const items = useRef<(T | null)[]>([])
   const tabStop = Math.min(activeIndex, Math.max(count - 1, 0))
 
