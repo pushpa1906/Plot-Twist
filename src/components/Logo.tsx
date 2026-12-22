@@ -2,7 +2,7 @@
 export default function Logo() {
   return (
     <div role="img" aria-label="Plot Twist" className="flex items-center gap-1 sm:gap-2">
-      <svg viewBox="358 835 370 359" aria-hidden="true" focusable="false" className="size-24 shrink-0 xl:size-36">
+      <svg viewBox="358 835 370 359" aria-hidden="true" focusable="false" className="size-17 shrink-0 xl:size-25">
         <ellipse cx="542.5" cy="1014" rx="184.5" ry="179" className="fill-logo-circle" />
         <g fill="none" strokeWidth="13" strokeLinecap="round">
           <path d="M486 926l29 26" className="stroke-cobalt" />
@@ -14,7 +14,7 @@ export default function Logo() {
           <path d="M550 1014V1096" />
         </g>
       </svg>
-      <span aria-hidden="true" className="font-serif text-section leading-[1.05] font-bold xl:text-display xl:leading-[1.02]">
+      <span aria-hidden="true" className="font-serif text-[1.0625rem] leading-[1.05] font-bold xl:text-[2.125rem] xl:leading-[1.02]">
         Plot
         <br />
         Twist
