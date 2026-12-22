@@ -1,54 +1,62 @@
 import { describe, expect, it } from 'vitest'
-import { buildExperiment, cleanList, validateBuilder, type BuilderInput } from './builder.ts'
+import { buildExperiment, isValid, normalizeHex, summaryCounts, validateBuilder, type BuilderInput } from './builder.ts'
 
 const valid: BuilderInput = {
-  name: 'Spring test',
-  headlines: ['Read more', 'Find your next book'],
-  ctas: ['Join now'],
-  colors: ['#7f1d1d', '#166534'],
+  name: ' Summer ',
+  description: ' ',
+  headlines: ['One ', 'Two'],
+  ctas: ['Go'],
+  colors: ['#3155A4', '#abc'],
 }
 
+describe('normalizeHex', () => {
+  it('accepts 3 and 6 digit codes and rejects the rest', () => {
+    expect(normalizeHex(' #3155A4 ')).toBe('#3155a4')
+    expect(normalizeHex('#abc')).toBe('#aabbcc')
+    for (const bad of ['3155a4', '#12', '#12345', '#ggg', '']) expect(normalizeHex(bad)).toBeNull()
+  })
+})
+
 describe('validateBuilder', () => {
-  it('accepts a valid form', () => {
-    expect(validateBuilder(valid)).toEqual({})
+  it('passes a complete form', () => {
+    expect(isValid(validateBuilder(valid))).toBe(true)
   })
 
-  it('requires a name', () => {
-    expect(validateBuilder({ ...valid, name: '   ' }).name).toBeDefined()
+  it('flags a missing name, empty rows, repeats and bad colors on the right row', () => {
+    const errors = validateBuilder({
+      ...valid,
+      name: '  ',
+      headlines: ['Same', ' same '],
+      ctas: [''],
+      colors: ['#abc', '#AABBCC', 'blue'],
+    })
+    expect(errors.name).toBeDefined()
+    expect(errors.headlines.map(Boolean)).toEqual([false, true])
+    expect(errors.ctas.map(Boolean)).toEqual([true])
+    expect(errors.colors.map(Boolean)).toEqual([false, true, true])
   })
+})
 
-  it('ignores blank entries when counting', () => {
-    expect(validateBuilder({ ...valid, headlines: ['', '  '] }).headlines).toBeDefined()
-    expect(validateBuilder({ ...valid, headlines: ['Hi', ''] })).toEqual({})
-  })
-
-  it('rejects more than 4 options', () => {
-    const five = ['a', 'b', 'c', 'd', 'e']
-    expect(validateBuilder({ ...valid, ctas: five }).ctas).toBeDefined()
-    expect(validateBuilder({ ...valid, colors: Array(5).fill('#7f1d1d') }).colors).toBeDefined()
-  })
-
-  it('rejects duplicate text, ignoring case', () => {
-    expect(validateBuilder({ ...valid, ctas: ['Join', 'join'] }).ctas).toBeDefined()
-  })
-
-  it('rejects colors outside the palette or none at all', () => {
-    expect(validateBuilder({ ...valid, colors: ['#123456'] }).colors).toBeDefined()
-    expect(validateBuilder({ ...valid, colors: [] }).colors).toBeDefined()
+describe('summaryCounts', () => {
+  it('counts filled rows, at least 1', () => {
+    expect(summaryCounts({ headlines: [''], ctas: ['a', '', 'b'], colors: ['#3155A4', '#12'] })).toEqual({
+      headlines: 1,
+      ctas: 2,
+      colors: 1,
+    })
   })
 })
 
 describe('buildExperiment', () => {
-  it('makes a trimmed draft test', () => {
-    const test = buildExperiment({ ...valid, name: ' Spring ', headlines: [' Hi ', ''] }, 't1', new Date(0))
-    expect(test).toMatchObject({ id: 't1', name: 'Spring', status: 'draft' })
-    expect(test.options.headlines).toEqual(['Hi'])
-    expect(test.createdAt).toBe('1970-01-01T00:00:00.000Z')
-  })
-})
-
-describe('cleanList', () => {
-  it('trims and removes empties', () => {
-    expect(cleanList([' a ', '', '  '])).toEqual(['a'])
+  it('makes a trimmed draft', () => {
+    const experiment = buildExperiment(valid, 'x', new Date('2026-01-01T00:00:00Z'))
+    expect(experiment).toEqual({
+      id: 'x',
+      name: 'Summer',
+      status: 'draft',
+      createdAt: '2026-01-01T00:00:00.000Z',
+      isSample: false,
+      options: { headlines: ['One', 'Two'], ctas: ['Go'], colors: ['#3155a4', '#aabbcc'] },
+    })
   })
 })
