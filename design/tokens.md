@@ -70,6 +70,9 @@ How to read this file:
 - Thin underline under each label in the spine color.
 - Shelf: top `#D5AD73`, front edge `#B88954`, soft drop shadow under the books.
 - Active page: "ACTIVE" pill in `cobalt` with white uppercase text, sitting above the active book.
+- **Design change: header compacted after reviewing at real size.** Logo, wordmark and books are about
+  70% of the Figma size: logo circle 100px (68px below 1280px), wordmark 34px (17px), books 74×82px
+  (56×73px on phones), book labels 12px, ACTIVE pill 20px tall, header padding 8px.
 
 ## Typography (label)
 
