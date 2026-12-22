@@ -1,35 +1,82 @@
 @import "tailwindcss";
 
-/* Design tokens: defined once, used everywhere as bg-paper, text-ink, text-plum, font-serif, etc. */
+/* Values come from design/tokens.md. The default Tailwind palette is removed on purpose. */
 @theme {
-  --color-paper: #fbf7f0;
-  --color-paper-deep: #f3ebdc;
-  --color-ink: #1f1b16;
-  --color-ink-soft: #4a4238;
-  --color-line: #e3d9c6;
-  --color-plum: #5b2a6b;
-  --color-plum-dark: #431d50;
-  --color-plum-tint: #efe3f3;
+  --color-*: initial;
 
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-cobalt: #3155a4;
+  --color-tomato: #e46d52;
+  --color-butter: #f2c96b;
+  --color-sage: #849c82;
+  --color-periwinkle: #a7a5d6;
+
+  --color-ivory: #f5f0e7;
+  --color-charcoal: #292929;
+  --color-paper: #fffcf7;
+  --color-white: #ffffff;
+  --color-text-secondary: #716a60;
+  --color-border: #ccc8c0;
+  --color-border-soft: #e2d8ca;
+  --color-input-border: #8f877b;
+  /* The design uses #888888, which fails AA. */
+  --color-placeholder: #716a60;
+  --color-gold: #c89f43;
+  --color-gold-tint: #fff9e4;
+  --color-logo-circle: #eedcc2;
+  --color-overlay: rgb(41 41 41 / 0.3);
+
+  --color-cobalt-tint: #e9edf8;
+  --color-cobalt-tint-2: #f0f3fb;
+  --color-periwinkle-tint: #e6e4f8;
+  --color-summary-icon-headline: #e8e5f5;
+  --color-summary-icon-cta: #fbe4df;
+  --color-summary-icon-color: #e3ede1;
+
+  --color-draft: #e8e8e8;
+  --color-draft-text: #292929;
+  --color-running: #ddebdd;
+  --color-running-text: #365d3b;
+  --color-completed: #dfe9ff;
+  --color-completed-text: #3155a4;
+  --color-paused: #ffe0dd;
+  --color-paused-text: #8a3040;
+  --color-top-tag: #e5efe4;
+  --color-top-tag-text: #426b48;
+
+  --color-butter-spine: #d6a94b;
+  --color-tomato-spine: #b84e38;
+  --color-periwinkle-spine: #7775ae;
+  --color-sage-spine: #668264;
+  --color-shelf: #d5ad73;
+  --color-shelf-edge: #b88954;
+
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 3rem;
+  --text-display--line-height: 1.15;
+  --text-page: 2rem;
+  --text-page--line-height: 1.2;
+  --text-section: 1.5rem;
+  --text-section--line-height: 1.3;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+
+  --radius-input: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 2px 6px rgb(41 41 41 / 0.08);
+  --shadow-book: 3px 3px 8px rgb(41 41 41 / 0.2);
 }
 
 body {
-  @apply bg-paper font-sans text-ink antialiased;
+  @apply bg-ivory font-sans text-body text-charcoal antialiased;
 }
 
-h1,
-h2,
-h3 {
-  @apply font-serif;
-}
-
-/* Visible focus for keyboard users (plum ring with a paper halo works on light and dark fills) */
 :focus-visible {
-  outline: 3px solid var(--color-plum);
+  outline: 3px solid var(--color-cobalt);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--color-paper);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 import type { Test, TestStatus } from '../types.ts'
 
 const STORAGE_KEY = 'plot-twist:tests'
-const STATUSES: readonly TestStatus[] = ['draft', 'running', 'paused', 'ended']
+const STATUSES: readonly TestStatus[] = ['draft', 'running', 'completed', 'paused']
 
 // Lets tests pass a fake storage; the app uses the browser's localStorage.
 type KeyValueStore = Pick<Storage, 'getItem' | 'setItem'>

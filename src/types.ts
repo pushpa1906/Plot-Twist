@@ -1,4 +1,4 @@
-export type TestStatus = 'draft' | 'running' | 'paused' | 'ended'
+export type TestStatus = 'draft' | 'running' | 'completed' | 'paused'
 
 export interface TestOptions {
   headlines: string[]

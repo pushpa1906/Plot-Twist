@@ -1,16 +1,19 @@
 import type { TestStatus } from '../types.ts'
+import { CheckCircleIcon, PauseCircleIcon, PencilIcon, PlayCircleIcon } from './icons.tsx'
 
-const STYLES: Record<TestStatus, string> = {
-  draft: 'bg-paper-deep text-ink-soft border-line',
-  running: 'bg-green-100 text-green-900 border-green-300',
-  paused: 'bg-amber-100 text-amber-900 border-amber-300',
-  ended: 'bg-plum-tint text-plum-dark border-plum/30',
+const STATUSES = {
+  draft: { label: 'Draft', Icon: PencilIcon, style: 'bg-draft text-draft-text' },
+  running: { label: 'Running', Icon: PlayCircleIcon, style: 'bg-running text-running-text' },
+  completed: { label: 'Completed', Icon: CheckCircleIcon, style: 'bg-completed text-completed-text' },
+  paused: { label: 'Paused', Icon: PauseCircleIcon, style: 'bg-paused text-paused-text' },
 }
 
 export default function StatusBadge({ status }: { status: TestStatus }) {
+  const { label, Icon, style } = STATUSES[status]
   return (
-    <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${STYLES[status]}`}>
-      {status}
+    <span className={`inline-flex min-h-9 items-center gap-2 rounded-full px-4 font-semibold ${style}`}>
+      <Icon />
+      {label}
     </span>
   )
 }
