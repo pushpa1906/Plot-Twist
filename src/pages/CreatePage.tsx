@@ -3,11 +3,16 @@ import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import ExperimentSummary from '../components/ExperimentSummary.tsx'
 import FormSection from '../components/FormSection.tsx'
+import Modal from '../components/Modal.tsx'
 import OptionList from '../components/OptionList.tsx'
 import PageTitle from '../components/PageTitle.tsx'
+import SuggestionsPanel from '../components/SuggestionsPanel.tsx'
 import TextInput from '../components/TextInput.tsx'
+import { useSuggestions } from '../hooks/useSuggestions.ts'
+import { addToList } from '../lib/addSuggestions.ts'
 import { buildExperiment, isValid, summaryCounts, validateBuilder, type BuilderInput } from '../lib/builder.ts'
 import { saveExperiment } from '../lib/storage.ts'
+import type { SuggestionTab } from '../lib/suggestions.ts'
 
 const HEADLINE_EXAMPLES = [
   'e.g., Discover your next favorite read',
@@ -39,6 +44,18 @@ export default function CreatePage() {
 
   function update<K extends keyof BuilderInput>(field: K, value: BuilderInput[K]) {
     setInput((current) => ({ ...current, [field]: value }))
+  }
+
+  const filled = (values: string[]) => values.map((v) => v.trim()).filter(Boolean)
+  const suggestions = useSuggestions((tab) => ({
+    name: input.name.trim(),
+    description: input.description.trim(),
+    existing: filled(input[tab]),
+  }))
+
+  function addSuggestions(tab: SuggestionTab, picks: string[]) {
+    update(tab, addToList(input[tab], picks))
+    suggestions.close()
   }
 
   function handleSubmit(e: FormEvent) {
@@ -89,6 +106,7 @@ export default function CreatePage() {
               noun="Headline"
               addLabel="Add Headline"
               suggestLabel="Suggest Headlines with AI"
+              onSuggest={() => suggestions.open('headlines')}
               values={input.headlines}
               onChange={(values) => update('headlines', values)}
               placeholders={HEADLINE_EXAMPLES}
@@ -100,6 +118,7 @@ export default function CreatePage() {
               noun="Button text"
               addLabel="Add Button Text"
               suggestLabel="Suggest CTAs with AI"
+              onSuggest={() => suggestions.open('ctas')}
               values={input.ctas}
               onChange={(values) => update('ctas', values)}
               placeholders={CTA_EXAMPLES}
@@ -112,6 +131,7 @@ export default function CreatePage() {
               noun="Color"
               addLabel="Add Color"
               suggestLabel="Suggest Colors with AI"
+              onSuggest={() => suggestions.open('colors')}
               values={input.colors}
               onChange={(values) => update('colors', values)}
               placeholders={COLOR_EXAMPLES}
@@ -123,6 +143,30 @@ export default function CreatePage() {
           <ExperimentSummary counts={summaryCounts(input)} />
         </aside>
       </form>
+
+      <Modal
+        open={suggestions.tab !== null}
+        title="AI Suggestions"
+        description={
+          suggestions.tab && suggestions.tabs[suggestions.tab]?.result?.source === 'sample'
+            ? "Explore ideas and select the ones you'd like to add to your experiment."
+            : "Explore AI-generated ideas and select the ones you'd like to add to your experiment."
+        }
+        onClose={suggestions.close}
+      >
+        {suggestions.tab && (
+          <SuggestionsPanel
+            tab={suggestions.tab}
+            state={suggestions.tabs[suggestions.tab]}
+            values={input[suggestions.tab]}
+            needsContext={!input.name.trim() && !input.description.trim()}
+            onTab={suggestions.setTab}
+            onFetch={suggestions.fetch}
+            onRegenerate={suggestions.regenerate}
+            onAdd={addSuggestions}
+          />
+        )}
+      </Modal>
     </>
   )
 }

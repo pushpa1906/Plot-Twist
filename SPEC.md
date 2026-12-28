@@ -128,8 +128,8 @@ Opens from any "Suggest … with AI" button, with the matching tab selected.
 - Sample headline suggestions from the design: "Discover a story worth staying up for",
   "Your next favorite book is waiting", "Turn the page to something new".
 
-**AI: to be decided** (real Claude API, simulated, or hybrid). Until decided, suggestions come from a
-local list of sample ideas, labeled honestly, and "Regenerate" shows a different set.
+**AI: Gemini API free tier**, called by `/api/suggest`. If it fails or a limit is hit, suggestions come from a
+local list of sample ideas, labeled "Sample suggestions", and "Regenerate" shows a different set.
 
 ## 03 — Preview Variations
 

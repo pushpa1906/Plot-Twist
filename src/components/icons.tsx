@@ -186,3 +186,16 @@ export const SignalIcon = (props: IconProps) => (
     <path d="M3 9h3v12H3zM8 3h3v18H8zM13 7h3v14h-3zM18 14h3v7h-3z" />
   </Icon>
 )
+
+export const CopyIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <rect x="5" y="7" width="11" height="14" rx="2" />
+    <path d="M9 7V5a2 2 0 012-2h4l4 4v8a2 2 0 01-2 2h-1" />
+  </Icon>
+)
+
+export const RefreshIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M19 9a7.5 7.5 0 00-13.500-1M5 15a7.500 7.500 0 0013.500 1M5 3.500V8h4.500M19 20.500V16h-4.500" />
+  </Icon>
+)

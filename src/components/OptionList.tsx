@@ -18,6 +18,7 @@ interface OptionListProps {
   errors: (string | undefined)[]
   /** Adds a color swatch to each row and checks the hex code on blur */
   isColor?: boolean
+  onSuggest: () => void
 }
 
 export default function OptionList({
@@ -29,14 +30,19 @@ export default function OptionList({
   placeholders,
   errors,
   isColor = false,
+  onSuggest,
 }: OptionListProps) {
   // Stable keys, so removing a row does not move another row's state onto it.
-  const nextKey = useRef(values.length)
   const [keys, setKeys] = useState(() => values.map((_, i) => i))
   const [touched, setTouched] = useState<number[]>([])
-  const [suggestNote, setSuggestNote] = useState(false)
   const inputs = useRef<(HTMLInputElement | null)[]>([])
   const pendingFocus = useRef<number | null>(null)
+
+  const newKey = () => Math.max(-1, ...keys) + 1
+  // Rows can also be added from outside (AI suggestions).
+  if (keys.length < values.length) {
+    setKeys([...keys, ...Array.from({ length: values.length - keys.length }, (_, i) => newKey() + i)])
+  }
 
   useEffect(() => {
     if (pendingFocus.current === null) return
@@ -57,7 +63,7 @@ export default function OptionList({
   function addRow(after: number) {
     if (values.length >= MAX_OPTIONS) return
     pendingFocus.current = after + 1
-    setKeys(keys.toSpliced(after + 1, 0, nextKey.current++))
+    setKeys(keys.toSpliced(after + 1, 0, newKey()))
     onChange(values.toSpliced(after + 1, 0, ''))
   }
 
@@ -136,13 +142,10 @@ export default function OptionList({
           <PlusIcon width="14" height="14" />
           {addLabel}
         </button>
-        <Button variant="soft-ai" className="text-small" onClick={() => setSuggestNote(true)}>
+        <Button variant="soft-ai" className="text-small" onClick={onSuggest}>
           {suggestLabel}
         </Button>
       </div>
-      <p role="status" className="text-right text-small text-text-secondary">
-        {suggestNote && 'AI suggestions are coming soon.'}
-      </p>
     </>
   )
 }
