@@ -171,8 +171,10 @@ Labels are two-digit numbers: "Variant 01" in lists, "V01" in charts and tables.
   - **Accessibility**, e.g. "Check color contrast and visible keyboard focus before publishing."
 - Buttons: "Review Again" (outline), "Done" (primary).
 
-**AI: to be decided.** The Accessibility card can use real checks without AI (the contrast of the
-CTA text against the accent color, using the WCAG formula already in `src/lib/contrast.ts`).
+**AI: Gemini** (`/api/review`, same protections as `/api/suggest`) writes the Visual Hierarchy and CTA
+Clarity tips, labeled "AI review (Gemini)". If it fails, rule-based "Automated tips" are shown.
+Accessibility is an "Automated check", not AI: the auto-picked black/white text and its contrast (WCAG
+AA), plus advice (not a WCAG failure) when the button is under 3:1 against the page background.
 
 ## 04 — Experiment Insights
 

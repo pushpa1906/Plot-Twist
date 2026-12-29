@@ -13,7 +13,7 @@ async function readBody(req: IncomingMessage): Promise<string> {
   return body
 }
 
-/** Serves api/suggest.ts during `npm run dev`, the way Vercel does when deployed. */
+/** Serves the api/ functions during `npm run dev`, the way Vercel does when deployed. */
 function devApi(): Plugin {
   return {
     name: 'dev-api',
@@ -23,29 +23,31 @@ function devApi(): Plugin {
       const env = loadEnv(server.config.mode, server.config.root, 'GEMINI_')
       process.env.GEMINI_API_KEY ||= env.GEMINI_API_KEY
 
-      server.middlewares.use('/api/suggest', async (req, res) => {
-        try {
-          const headers = new Headers()
-          for (const [name, value] of Object.entries(req.headers)) {
-            if (typeof value === 'string' && !name.startsWith(':')) headers.set(name, value)
+      for (const route of ['/api/suggest', '/api/review']) {
+        server.middlewares.use(route, async (req, res) => {
+          try {
+            const headers = new Headers()
+            for (const [name, value] of Object.entries(req.headers)) {
+              if (typeof value === 'string' && !name.startsWith(':')) headers.set(name, value)
+            }
+            headers.set('x-real-ip', req.socket.remoteAddress ?? 'local')
+            const hasBody = req.method === 'POST'
+            const request = new Request(`http://${req.headers.host}${route}`, {
+              method: req.method,
+              headers,
+              body: hasBody ? await readBody(req) : undefined,
+            })
+            const api = await server.ssrLoadModule(`${route}.ts`)
+            const response: Response = hasBody ? await api.POST(request) : new Response(null, { status: 405 })
+            res.statusCode = response.status
+            response.headers.forEach((value, name) => res.setHeader(name, value))
+            res.end(await response.text())
+          } catch {
+            res.statusCode = 500
+            res.end()
           }
-          headers.set('x-real-ip', req.socket.remoteAddress ?? 'local')
-          const hasBody = req.method === 'POST'
-          const request = new Request(`http://${req.headers.host}/api/suggest`, {
-            method: req.method,
-            headers,
-            body: hasBody ? await readBody(req) : undefined,
-          })
-          const api = await server.ssrLoadModule('/api/suggest.ts')
-          const response: Response = hasBody ? await api.POST(request) : new Response(null, { status: 405 })
-          res.statusCode = response.status
-          response.headers.forEach((value, name) => res.setHeader(name, value))
-          res.end(await response.text())
-        } catch {
-          res.statusCode = 500
-          res.end()
-        }
-      })
+        })
+      }
     },
   }
 }

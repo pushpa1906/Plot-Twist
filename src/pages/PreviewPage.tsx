@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import Button from '../components/Button.tsx'
 import CurrentCombination from '../components/CurrentCombination.tsx'
@@ -6,13 +6,17 @@ import ExperimentPicker from '../components/ExperimentPicker.tsx'
 import FullScreenPreview from '../components/FullScreenPreview.tsx'
 import { ExpandIcon } from '../components/icons.tsx'
 import LandingPreview, { type Device } from '../components/LandingPreview.tsx'
+import Modal from '../components/Modal.tsx'
 import PageTitle from '../components/PageTitle.tsx'
+import ReviewPanel from '../components/ReviewPanel.tsx'
 import StatusBadge from '../components/StatusBadge.tsx'
 import VariantList from '../components/VariantList.tsx'
+import { useReview } from '../hooks/useReview.ts'
 import { useRovingFocus } from '../hooks/useRovingFocus.ts'
 import { formatVariantNumber, generateVariants } from '../lib/combinations.ts'
 import { getNextIndex, isTextEntryTarget } from '../lib/keyboard.ts'
 import { filterExperiments } from '../lib/library.ts'
+import { measureLayout } from '../lib/measureLayout.ts'
 import { getExperiment, loadExperiments } from '../lib/storage.ts'
 import type { Experiment } from '../types.ts'
 
@@ -51,6 +55,9 @@ function Preview({ experiment }: { experiment: Experiment }) {
   const [selected, setSelected] = useState(0)
   const [device, setDevice] = useState<Device>('desktop')
   const [fullScreen, setFullScreen] = useState(false)
+  const review = useReview()
+  const previewRef = useRef<HTMLDivElement>(null)
+  const reviewOpen = review.open
   const { getItemProps } = useRovingFocus<HTMLButtonElement>({
     count: DEVICES.length,
     orientation: 'both',
@@ -61,18 +68,28 @@ function Preview({ experiment }: { experiment: Experiment }) {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       // Skip typing, shortcuts (Alt+Left = browser back) and keys a widget already handled.
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (reviewOpen || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       if (isTextEntryTarget(e.target) || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
       e.preventDefault()
       setSelected((current) => getNextIndex(e.key, current, count, 'horizontal') ?? current)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [count])
+  }, [count, reviewOpen])
 
   const variant = variants[selected]
   if (!variant) return null
   const number = formatVariantNumber(variant.number)
+  // Called from clicks, so the preview is on screen to be measured.
+  const reviewSubject = () => ({
+    headline: variant.headline,
+    cta: variant.cta,
+    color: variant.color,
+    device,
+    name: experiment.name,
+    description: experiment.description ?? '',
+    layout: measureLayout(previewRef.current),
+  })
 
   return (
     <>
@@ -95,7 +112,9 @@ function Preview({ experiment }: { experiment: Experiment }) {
             <h2 id="variation-heading" className="mr-auto text-section font-semibold">
               Variation {number}
             </h2>
-            <Button variant="soft-ai">Review Design with AI</Button>
+            <Button variant="soft-ai" onClick={() => review.start(reviewSubject())}>
+              Review Design with AI
+            </Button>
             <div role="radiogroup" aria-label="Preview size" className="flex gap-3">
               {DEVICES.map(({ value, label }, i) => (
                 <Button
@@ -124,7 +143,7 @@ function Preview({ experiment }: { experiment: Experiment }) {
             Showing variation {number} of {count}
           </p>
 
-          <div className="mt-5">
+          <div ref={previewRef} className="mt-5">
             <LandingPreview variant={variant} device={device} />
           </div>
           <div className="mt-9 border-t border-border pt-8">
@@ -132,6 +151,24 @@ function Preview({ experiment }: { experiment: Experiment }) {
           </div>
         </section>
       </div>
+
+      <Modal
+        open={review.open}
+        title="AI Design Review"
+        description="Explore ways to improve your landing page's clarity, visual hierarchy, and accessibility."
+        onClose={review.close}
+      >
+        <ReviewPanel
+          number={number}
+          device={device}
+          color={variant.color}
+          loading={review.loading}
+          result={review.result}
+          waitNote={review.waitNote}
+          onAgain={() => review.again(reviewSubject())}
+          onDone={review.close}
+        />
+      </Modal>
 
       {fullScreen && <FullScreenPreview variant={variant} device={device} onClose={() => setFullScreen(false)} />}
     </>

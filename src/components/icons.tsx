@@ -199,3 +199,19 @@ export const RefreshIcon = (props: IconProps) => (
     <path d="M19 9a7.5 7.5 0 00-13.500-1M5 15a7.500 7.500 0 0013.500 1M5 3.500V8h4.500M19 20.500V16h-4.500" />
   </Icon>
 )
+
+export const LayoutIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <rect x="4" y="4" width="16" height="6" rx="1" />
+    <rect x="4" y="14" width="6" height="6" rx="1" />
+    <rect x="14" y="14" width="6" height="6" rx="1" />
+  </Icon>
+)
+
+export const AccessibilityIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="15" cy="4.5" r="1.5" />
+    <path d="M9 8h5l-1 6h5l2 5" />
+    <path d="M9 12a5 5 0 1 0 6 6.500" />
+  </Icon>
+)
