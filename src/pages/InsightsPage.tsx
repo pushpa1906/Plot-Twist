@@ -8,7 +8,9 @@ import PerformanceChart from '../components/PerformanceChart.tsx'
 import SelectedExperimentCard from '../components/SelectedExperimentCard.tsx'
 import StatCard from '../components/StatCard.tsx'
 import VariationsTable from '../components/VariationsTable.tsx'
-import { formatCount, formatRate, getDemoResults, getTotals, summarizeResults, VIEWS_PER_VARIANT } from '../lib/insights.ts'
+import { useInsightsSummary } from '../hooks/useInsightsSummary.ts'
+import { formatCount, formatRate, getDemoResults, getTotals, VIEWS_PER_VARIANT } from '../lib/insights.ts'
+import { buildInsightsRequest } from '../lib/insightsClient.ts'
 import { filterExperiments } from '../lib/library.ts'
 import { loadExperiments } from '../lib/storage.ts'
 import type { Experiment } from '../types.ts'
@@ -61,7 +63,8 @@ function Insights({ experiment, experiments, demo }: InsightsProps) {
 
   const results = getDemoResults(experiment)
   const totals = getTotals(results)
-  const summary = summarizeResults(results)
+  // Only the demo results ask the AI.
+  const summary = useInsightsSummary(demo ? buildInsightsRequest(experiment, results) : undefined, results)
 
   return (
     <div className="space-y-6 sm:space-y-9">
@@ -95,7 +98,7 @@ function Insights({ experiment, experiments, demo }: InsightsProps) {
             />
           </dl>
           <PerformanceChart results={results} />
-          {summary && <InsightsSummaryCard summary={summary} />}
+          <InsightsSummaryCard result={summary} />
           <VariationsTable results={results} totals={totals} />
         </>
       ) : (

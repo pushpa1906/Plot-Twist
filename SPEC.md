@@ -206,8 +206,11 @@ For other experiments, generate simulated numbers the same way every time (seede
 experiment id), so the page does not change on reload.
 
 **AI Insights Summary** can be written from the numbers with simple rules (no API needed), for
-example the top variation, its combination, and a sample-size warning. **AI: to be decided** whether
-to add a real Claude summary later.
+example the top variation, its combination, and a sample-size warning.
+
+**AI: Gemini** (`/api/insights`, demo results only) writes the three texts from the computed stats,
+labeled "AI analysis (Gemini) · simulated data". Its numbers and named winner are checked against
+those stats; if a check or the request fails, the rule-based text is shown as "Demo Analysis".
 
 ## Data
 

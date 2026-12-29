@@ -8,7 +8,7 @@ async function readBody(req: IncomingMessage): Promise<string> {
   let body = ''
   for await (const chunk of req) {
     body += chunk
-    if (body.length > 10_000) break
+    if (body.length > 50_000) break
   }
   return body
 }
@@ -23,7 +23,7 @@ function devApi(): Plugin {
       const env = loadEnv(server.config.mode, server.config.root, 'GEMINI_')
       process.env.GEMINI_API_KEY ||= env.GEMINI_API_KEY
 
-      for (const route of ['/api/suggest', '/api/review']) {
+      for (const route of ['/api/suggest', '/api/review', '/api/insights']) {
         server.middlewares.use(route, async (req, res) => {
           try {
             const headers = new Headers()

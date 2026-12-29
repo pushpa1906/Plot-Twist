@@ -44,6 +44,8 @@ interface Task<Req, Res> {
   schema: object
   /** Checks the model's answer, or returns null */
   validate: (answer: unknown, request: Req) => Res | null
+  /** Largest request accepted, in characters */
+  maxBody?: number
 }
 
 /** Finds the model's JSON answer in an Interactions API response. */
@@ -135,7 +137,7 @@ export function createGeminiHandler<Req, Res>(
     let parsed: Req | null = null
     try {
       const raw = await request.text()
-      if (raw.length <= MAX_BODY) parsed = task.parse(JSON.parse(raw))
+      if (raw.length <= (task.maxBody ?? MAX_BODY)) parsed = task.parse(JSON.parse(raw))
     } catch {
       // Not JSON: handled below.
     }
