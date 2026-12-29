@@ -80,6 +80,7 @@ How to read this file:
 |---|---|---|---|---|
 | Display heading | Libre Baskerville | 48px | Bold | Expressive, book-inspired headings |
 | Page heading | Libre Baskerville | 32px | Bold | Main page titles: final screens use 32px; the design system frame says 40px |
+| Landing headline (narrow) | Inter | 28px | Bold | Bookish Bunny headline on phone widths; added after a Design Review (was 16px) |
 | Section heading | Inter | 24px | Semi Bold | Headings inside forms and cards |
 | Body | Inter | 16px | Regular | Descriptions and instructions |
 | Small | Inter | 14px | Regular | Labels, hints, metadata |

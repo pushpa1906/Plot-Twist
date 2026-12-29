@@ -20,7 +20,7 @@ export default function BookishBunnyLanding({ headline, cta, color }: BookishBun
           <BookIcon width="36" height="36" className="shrink-0 text-cobalt" />
         </div>
         <div className="flex flex-col items-center pt-12 pb-10 text-center @lg:pt-16 @lg:pb-20">
-          <p data-part="headline" className="max-w-full text-body font-bold break-words @lg:text-page">{headline}</p>
+          <p data-part="headline" className="max-w-full text-headline font-bold break-words @lg:text-page">{headline}</p>
           <p data-part="subtitle" className="mt-3 max-w-xs text-small text-text-secondary @lg:max-w-none @lg:text-body">
             Curated stories delivered to your door, one book at a time.
           </p>
