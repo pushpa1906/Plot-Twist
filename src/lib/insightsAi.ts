@@ -144,9 +144,13 @@ export function validateInsights(value: unknown, request: InsightsRequest): Insi
   const top = topVariations(request)
   const topLabels = top.map((v) => v.variant)
   if (![...topPerformer.matchAll(LABEL)].length) return null
-  const own: Allowed = { rates: top.map((v) => v.clickRate), counts: top.flatMap((v) => [v.views, v.clicks]) }
+  const own: Allowed = { rates: top.map((v) => v.clickRate), counts: top.map((v) => v.clicks) }
   // "all 12 variations" is the size of the test, not a rate or click figure.
-  const figures = topPerformer.replace(new RegExp(`\\b${variations.length}\\s+(variations|variants)\\b`, 'gi'), ' ')
+  // The winner's views are accepted only where they are clearly views, never as a click number.
+  const views = top.map((v) => v.views).join('|')
+  const figures = topPerformer
+    .replace(new RegExp(`\\b${variations.length}\\s+(variations|variants)\\b`, 'gi'), ' ')
+    .replace(new RegExp(`\\b(${views})\\s+views\\b|\\bout of (${views})\\b(?!\\s+clicks)`, 'gi'), ' ')
   if (!numbersMatch(figures, own, quotes, topLabels)) return null
 
   return { topPerformer, observation, nextStep }

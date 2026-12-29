@@ -58,12 +58,14 @@ describe('number validation', () => {
       'V02 had the highest click rate, 25%.',
       'V12 had the highest click rate, 25%.',
       'V12 led with 216 clicks.',
+      'V12 led with 100 clicks.',
       'V12 led, ahead of V02.',
       'The last variation led with 26%.',
     ]) {
       expect(check({ topPerformer }), topPerformer).toBeNull()
     }
     expect(check({ topPerformer: 'Of all 12 variations, V12 led with 26 clicks.' })).not.toBeNull()
+    expect(check({ topPerformer: 'V12 led with 26 clicks out of 100.' })).not.toBeNull()
   })
 
   it('accepts any of the tied winners', () => {
