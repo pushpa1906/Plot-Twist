@@ -1,7 +1,11 @@
+import { originRules } from '../src/lib/geminiHandler.js'
 import { createSuggestHandler } from '../src/lib/suggestServer.js'
 
 // The key is read on the server only and is never sent to the browser.
-const handle = createSuggestHandler({ getApiKey: () => process.env.GEMINI_API_KEY })
+const handle = createSuggestHandler({
+  getApiKey: () => process.env.GEMINI_API_KEY,
+  ...originRules(process.env),
+})
 
 export function POST(request: Request): Promise<Response> {
   return handle(request)

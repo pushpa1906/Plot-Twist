@@ -12,6 +12,28 @@ export interface HandlerOptions {
   getApiKey: () => string | undefined
   fetchFn?: typeof fetch
   now?: () => number
+  /** Comma-separated site addresses. When set, only these (and localhost, if allowed) may call. */
+  allowedOrigins?: string
+  allowLocalhost?: boolean
+}
+
+type OriginRules = Pick<HandlerOptions, 'allowedOrigins' | 'allowLocalhost'>
+
+/** The origin settings from the server's environment. Localhost is for development only. */
+export function originRules(env: Record<string, string | undefined>): OriginRules {
+  return {
+    allowedOrigins: env.ALLOWED_ORIGINS,
+    allowLocalhost: !env.VERCEL || env.VERCEL_ENV === 'development',
+  }
+}
+
+/** "my-app.vercel.app" or a full URL, as an origin. */
+function toOrigin(value: string): string | null {
+  try {
+    return new URL(value.includes('://') ? value : `https://${value}`).origin
+  } catch {
+    return null
+  }
 }
 
 interface Task<Req, Res> {
@@ -35,14 +57,21 @@ function readAnswer(body: unknown): unknown {
   return JSON.parse(answer ?? '')
 }
 
-/** Browsers send Origin on every POST. Other sites' pages cannot fake it. */
-function isOwnSite(request: Request): boolean {
+/**
+ * Browsers send Origin on every POST. Other sites' pages cannot fake it. With no allowed list, the
+ * origin must be the host that was asked, which covers Vercel preview addresses.
+ */
+function isOwnSite(request: Request, { allowedOrigins, allowLocalhost }: OriginRules): boolean {
   const origin = request.headers.get('origin')
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? new URL(request.url).host
   const fetchSite = request.headers.get('sec-fetch-site')
   if (!origin || (fetchSite && fetchSite !== 'same-origin')) return false
   try {
-    return new URL(origin).host === host
+    const url = new URL(origin)
+    if (allowLocalhost && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return true
+    const list = allowedOrigins?.split(',').map((item) => item.trim()).filter(Boolean) ?? []
+    if (list.length > 0) return list.some((item) => toOrigin(item) === url.origin)
+    return url.host === host
   } catch {
     return false
   }
@@ -67,7 +96,7 @@ function reply(status: number, body: unknown): Response {
  */
 export function createGeminiHandler<Req, Res>(
   task: Task<Req, Res>,
-  { getApiKey, fetchFn = fetch, now = Date.now }: HandlerOptions,
+  { getApiKey, fetchFn = fetch, now = Date.now, ...rules }: HandlerOptions,
 ) {
   const cache = new Map<string, Res>()
   const visits = new Map<string, number[]>()
@@ -101,7 +130,7 @@ export function createGeminiHandler<Req, Res>(
 
   return async function handle(request: Request): Promise<Response> {
     if (request.method !== 'POST') return reply(405, { error: 'method' })
-    if (!isOwnSite(request)) return reply(403, { error: 'origin' })
+    if (!isOwnSite(request, rules)) return reply(403, { error: 'origin' })
 
     let parsed: Req | null = null
     try {
